@@ -54,7 +54,7 @@ export default function Home() {
       <BackgroundLines lineColor="#00ff88" lineCount={40} />
       
       {/* Lamp Hero Section */}
-      <LampContainer className="min-h-[60vh]">
+      <LampContainer className="min-h-[45vh] sm:min-h-[50vh] md:min-h-[55vh]">
         <motion.h1
           initial={{ opacity: 0.5, y: 10 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -63,7 +63,7 @@ export default function Home() {
             duration: 0.8,
             ease: 'easeInOut',
           }}
-          className="mt-8 bg-gradient-to-br from-white to-white/60 bg-clip-text text-center text-4xl font-medium tracking-tight text-transparent md:text-7xl"
+          className="mt-3 sm:mt-4 md:mt-6 lg:mt-8 bg-gradient-to-br from-accent to-accent/80 bg-clip-text text-center text-2xl sm:text-3xl md:text-4xl lg:text-6xl xl:text-7xl font-bold tracking-tight text-transparent px-4"
         >
           ब्राह्मी लिपि खेल
         </motion.h1>
@@ -75,15 +75,15 @@ export default function Home() {
             duration: 0.8,
             ease: 'easeInOut',
           }}
-          className="text-xl md:text-2xl text-white/80 max-w-3xl mx-auto font-medium mt-6"
+          className="text-sm sm:text-base md:text-lg lg:text-xl text-white/90 max-w-3xl mx-auto font-medium mt-2 sm:mt-3 md:mt-4 px-4 text-left sm:text-center"
         >
           इंटरैक्टिव और आकर्षक खेलों के माध्यम से प्राचीन ब्राह्मी लिपि का अन्वेषण करें
         </motion.p>
       </LampContainer>
       
-      <div className="relative z-20 container mx-auto px-4 py-16 -mt-40">
+      <div className="relative z-20 container mx-auto px-4 sm:px-6 py-4 sm:py-6 md:py-8 lg:py-12 -mt-10 sm:-mt-20 md:-mt-32 lg:-mt-40">
         {/* Games Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8 max-w-7xl mx-auto">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 md:gap-6 max-w-7xl mx-auto">
           {games.map((game, index) => {
             const Icon = game.icon;
             return (
@@ -97,11 +97,11 @@ export default function Home() {
                 className="h-full"
               >
                 <Link href={game.link} className="h-full block">
-                  <CardSpotlight className="bg-dark-200 border border-dark-400 shadow-2xl rounded-3xl h-full flex flex-col min-h-[400px]">
+                  <CardSpotlight className="bg-dark-200 border border-dark-400 shadow-2xl rounded-2xl sm:rounded-3xl h-full flex flex-col">
                     <motion.div
                       whileHover={{ scale: 1.02 }}
                       whileTap={{ scale: 0.98 }}
-                      className="p-8 h-full cursor-pointer relative overflow-hidden flex flex-col"
+                      className="p-4 sm:p-5 md:p-6 h-full cursor-pointer relative overflow-hidden flex flex-col"
                     >
                       {/* Meteor Effect Background */}
                       <MeteorEffect 
@@ -123,29 +123,29 @@ export default function Home() {
                       <motion.div
                         animate={{
                           rotate: hoveredGame === game.id ? [0, -10, 10, -10, 0] : 0,
-                          scale: hoveredGame === game.id ? 1.2 : 1,
+                          scale: hoveredGame === game.id ? 1.15 : 1,
                         }}
                         transition={{ duration: 0.5 }}
-                        className="mb-6 relative z-20"
+                        className="mb-3 sm:mb-4 relative z-20"
                       >
-                        <Icon className={`w-20 h-20 text-accent drop-shadow-lg`} />
+                        <Icon className={`w-12 h-12 sm:w-16 sm:h-16 md:w-20 md:h-20 text-accent drop-shadow-lg`} />
                         {hoveredGame === game.id && (
                           <motion.div
                             initial={{ scale: 0 }}
                             animate={{ scale: 1, rotate: 360 }}
-                            className="absolute -top-2 -right-2"
+                            className="absolute -top-1 -right-1 sm:-top-2 sm:-right-2"
                           >
-                            <Star className="w-8 h-8 text-accent fill-accent" />
+                            <Star className="w-5 h-5 sm:w-6 sm:h-6 md:w-8 md:h-8 text-accent fill-accent" />
                           </motion.div>
                         )}
                       </motion.div>
 
                       {/* Content */}
                       <div className="relative z-20 flex-grow flex flex-col">
-                        <h2 className="text-2xl md:text-3xl font-bold text-white mb-4 drop-shadow-lg">
+                        <h2 className="text-lg sm:text-xl md:text-2xl font-bold text-white mb-2 sm:mb-3 drop-shadow-lg leading-tight">
                           {game.title}
                         </h2>
-                        <p className="text-white/70 text-base md:text-lg leading-relaxed flex-grow">
+                        <p className="text-white/70 text-xs sm:text-sm md:text-base leading-snug flex-grow mb-3 sm:mb-4">
                           {game.description}
                         </p>
 
@@ -156,9 +156,9 @@ export default function Home() {
                             x: hoveredGame === game.id ? 0 : -20,
                             opacity: hoveredGame === game.id ? 1 : 0,
                           }}
-                          className="mt-8"
+                          className="mt-auto"
                         >
-                          <span className={`inline-flex items-center gap-2 text-dark font-bold text-lg md:text-xl bg-gradient-to-r ${game.gradient} px-6 py-3 rounded-xl shadow-lg`}>
+                          <span className={`inline-flex items-center gap-2 text-dark font-bold text-sm sm:text-base md:text-lg bg-gradient-to-r ${game.gradient} px-3 sm:px-4 md:px-6 py-2 sm:py-2.5 md:py-3 rounded-lg sm:rounded-xl shadow-lg`}>
                             खेलें <motion.span animate={{ x: hoveredGame === game.id ? 5 : 0 }}>→</motion.span>
                           </span>
                         </motion.div>
@@ -176,9 +176,9 @@ export default function Home() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 1, duration: 0.6 }}
-          className="text-center mt-16 text-white/60"
+          className="text-center mt-8 sm:mt-12 md:mt-16 text-white/60 px-4"
         >
-          <p className="text-lg font-medium">
+          <p className="text-sm sm:text-base md:text-lg font-medium">
             भारतीय उपमहाद्वीप की सबसे पुरानी लेखन प्रणालियों में से एक के बारे में जानें
           </p>
         </motion.div>

@@ -64,7 +64,7 @@ export default function InscriptionDecoder() {
   };
 
   return (
-    <div className="min-h-screen bg-dark p-4 relative overflow-hidden">
+    <div className="min-h-screen bg-dark p-3 sm:p-4 md:p-6 relative overflow-hidden">
 
       {/* Celebration particles */}
       <AnimatePresence>
@@ -91,35 +91,35 @@ export default function InscriptionDecoder() {
         )}
       </AnimatePresence>
 
-      <div className="container mx-auto max-w-4xl relative z-20">
+      <div className="container mx-auto max-w-4xl relative z-20 px-2 sm:px-4">
         {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="mb-8"
+          className="mb-6 sm:mb-8"
         >
-          <Link href="/" className="inline-flex items-center text-white/80 hover:text-accent mb-4 transition-colors group font-semibold">
+          <Link href="/" className="inline-flex items-center text-white/80 hover:text-accent mb-3 sm:mb-4 transition-colors group font-semibold text-sm sm:text-base">
             <motion.div whileHover={{ x: -5 }}>
-              <ArrowLeft className="w-5 h-5 mr-2" />
+              <ArrowLeft className="w-4 h-4 sm:w-5 sm:h-5 mr-2" />
             </motion.div>
             होम पर वापस जाएं
           </Link>
-          <div className="flex items-center justify-between flex-wrap gap-4">
-            <div>
-              <h1 className="text-4xl md:text-6xl font-bold text-white mb-2 drop-shadow-lg">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div className="flex-1">
+              <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-6xl font-bold text-white mb-2 drop-shadow-lg">
                 प्राचीन शिलालेख डिकोडर
               </h1>
-              <p className="text-white/70 text-lg font-medium">प्राचीन ब्राह्मी शिलालेखों को डिकोड करें</p>
+              <p className="text-white/70 text-sm sm:text-base md:text-lg font-medium">प्राचीन ब्राह्मी शिलालेखों को डिकोड करें</p>
             </div>
             <motion.div
               whileHover={{ scale: 1.1 }}
-              className="text-right bg-dark-200 border border-dark-400 rounded-xl p-4 shadow-lg"
+              className="w-full sm:w-auto bg-dark-200 border border-dark-400 rounded-xl p-3 sm:p-4 shadow-lg"
             >
               <div className="flex items-center gap-2 text-accent mb-1">
-                <Trophy className="w-6 h-6 fill-accent" />
-                <span className="text-3xl font-bold">अंक: {score}</span>
+                <Trophy className="w-5 h-5 sm:w-6 sm:h-6 fill-accent" />
+                <span className="text-xl sm:text-2xl md:text-3xl font-bold">अंक: {score}</span>
               </div>
-              <div className="text-white/80 font-semibold">
+              <div className="text-white/80 text-sm sm:text-base font-semibold">
                 {currentInscription + 1} / {inscriptions.length}
               </div>
             </motion.div>
@@ -133,10 +133,10 @@ export default function InscriptionDecoder() {
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.5 }}
-            className="bg-dark-200 border border-dark-400 rounded-3xl p-8 md:p-10 mb-6 shadow-2xl"
+            className="bg-dark-200 border border-dark-400 rounded-2xl sm:rounded-3xl p-4 sm:p-6 md:p-8 lg:p-10 mb-4 sm:mb-6 shadow-2xl"
           >
               {/* Inscription Display */}
-              <div className="text-center mb-8">
+              <div className="text-center mb-6 sm:mb-8">
                 <motion.div
                   animate={{
                     scale: decoded ? [1, 1.15, 1] : 1,
@@ -144,7 +144,7 @@ export default function InscriptionDecoder() {
                   transition={{ duration: 0.6 }}
                   className="mb-6 relative"
                 >
-                  <div className="text-7xl md:text-9xl font-bold text-accent mb-4 font-serif drop-shadow-2xl">
+                  <div className="text-5xl sm:text-6xl md:text-7xl lg:text-9xl font-bold text-accent mb-3 sm:mb-4 font-serif drop-shadow-2xl">
                     {inscription.brahmi}
                   </div>
                   <div className="text-sm text-white/60 mb-2 font-semibold">प्राचीन ब्राह्मी लिपि</div>
@@ -202,7 +202,7 @@ export default function InscriptionDecoder() {
                     }}
                     onKeyPress={(e) => e.key === 'Enter' && handleCheck()}
                     disabled={decoded}
-                    className="w-full px-6 py-5 rounded-xl bg-dark-300 border-2 border-dark-500 text-white text-xl focus:outline-none focus:border-accent disabled:opacity-50 transition-all shadow-md"
+                    className="w-full px-4 sm:px-6 py-3 sm:py-4 md:py-5 rounded-lg sm:rounded-xl bg-dark-300 border-2 border-dark-500 text-white text-base sm:text-lg md:text-xl focus:outline-none focus:border-accent disabled:opacity-50 transition-all shadow-md"
                     placeholder="अपना उत्तर टाइप करें..."
                   />
                 </div>
@@ -279,7 +279,7 @@ export default function InscriptionDecoder() {
                     whileTap={{ scale: 0.95 }}
                     onClick={handleCheck}
                     disabled={decoded || !userInput}
-                    className="flex-1 px-8 py-4 bg-gradient-to-r from-accent to-accent-cyan text-dark font-bold rounded-xl disabled:opacity-50 disabled:cursor-not-allowed text-lg shadow-lg hover:shadow-xl transition-shadow"
+                      className="flex-1 px-4 sm:px-6 md:px-8 py-3 sm:py-4 bg-gradient-to-r from-accent to-accent-cyan text-dark font-bold rounded-lg sm:rounded-xl disabled:opacity-50 disabled:cursor-not-allowed text-sm sm:text-base md:text-lg shadow-lg hover:shadow-xl transition-shadow min-h-[44px]"
                   >
                     उत्तर जांचें
                   </motion.button>
@@ -288,7 +288,7 @@ export default function InscriptionDecoder() {
                     whileTap={{ scale: 0.95 }}
                     onClick={handleShowAnswer}
                     disabled={showAnswer || decoded}
-                    className="px-6 py-4 bg-dark-300 text-white font-semibold rounded-xl border-2 border-dark-500 flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed hover:bg-dark-400 transition-colors shadow-md"
+                      className="px-4 sm:px-6 py-3 sm:py-4 bg-dark-300 text-white font-semibold rounded-lg sm:rounded-xl border-2 border-dark-500 flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed hover:bg-dark-400 transition-colors shadow-md min-h-[44px] text-sm sm:text-base"
                   >
                     <Eye className="w-5 h-5" />
                     उत्तर देखें
@@ -306,7 +306,7 @@ export default function InscriptionDecoder() {
                     whileHover={{ scale: 1.05, rotate: 180 }}
                     whileTap={{ scale: 0.95 }}
                     onClick={handleReset}
-                    className="px-6 py-4 bg-dark-300 text-white font-semibold rounded-xl border-2 border-dark-500 hover:bg-dark-400 transition-colors shadow-md"
+                      className="px-4 sm:px-6 py-3 sm:py-4 bg-dark-300 text-white font-semibold rounded-lg sm:rounded-xl border-2 border-dark-500 hover:bg-dark-400 transition-colors shadow-md min-h-[44px] text-sm sm:text-base"
                   >
                     <RotateCcw className="w-5 h-5" />
                   </motion.button>

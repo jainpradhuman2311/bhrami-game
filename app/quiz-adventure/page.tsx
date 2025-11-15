@@ -83,33 +83,33 @@ export default function QuizAdventure() {
         )}
       </AnimatePresence>
 
-      <div className="container mx-auto max-w-4xl relative z-20">
+      <div className="container mx-auto max-w-4xl relative z-20 px-2 sm:px-4">
         {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="mb-8"
+          className="mb-6 sm:mb-8"
         >
-          <Link href="/" className="inline-flex items-center text-white/80 hover:text-accent-purple mb-4 transition-colors group font-semibold">
+          <Link href="/" className="inline-flex items-center text-white/80 hover:text-accent-purple mb-3 sm:mb-4 transition-colors group font-semibold text-sm sm:text-base">
             <motion.div whileHover={{ x: -5 }}>
-              <ArrowLeft className="w-5 h-5 mr-2" />
+              <ArrowLeft className="w-4 h-4 sm:w-5 sm:h-5 mr-2" />
             </motion.div>
             होम पर वापस जाएं
           </Link>
-          <div className="flex items-center justify-between flex-wrap gap-4">
-            <div>
-              <h1 className="text-4xl md:text-6xl font-bold text-white mb-2 drop-shadow-lg">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div className="flex-1">
+              <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-6xl font-bold text-white mb-2 drop-shadow-lg">
                 ब्राह्मी क्विज़ एडवेंचर
               </h1>
-              <p className="text-white/70 text-lg font-medium">ब्राह्मी लिपि के बारे में अपने ज्ञान का परीक्षण करें</p>
+              <p className="text-white/70 text-sm sm:text-base md:text-lg font-medium">ब्राह्मी लिपि के बारे में अपने ज्ञान का परीक्षण करें</p>
             </div>
             <motion.div
               whileHover={{ scale: 1.1 }}
-              className="text-right bg-dark-200 border border-dark-400 rounded-xl p-4 shadow-lg"
+              className="w-full sm:w-auto bg-dark-200 border border-dark-400 rounded-xl p-3 sm:p-4 shadow-lg"
             >
               <div className="flex items-center gap-2 text-accent-purple">
-                <Trophy className="w-6 h-6 fill-accent-purple" />
-                <span className="text-3xl font-bold">{score}/{quizQuestions.length}</span>
+                <Trophy className="w-5 h-5 sm:w-6 sm:h-6 fill-accent-purple" />
+                <span className="text-xl sm:text-2xl md:text-3xl font-bold">{score}/{quizQuestions.length}</span>
               </div>
             </motion.div>
           </div>
@@ -123,7 +123,7 @@ export default function QuizAdventure() {
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0, x: -50 }}
               transition={{ duration: 0.5 }}
-              className="bg-dark-200 border border-dark-400 rounded-3xl p-8 md:p-10 shadow-2xl"
+              className="bg-dark-200 border border-dark-400 rounded-2xl sm:rounded-3xl p-4 sm:p-6 md:p-8 lg:p-10 shadow-2xl"
             >
                 {/* Question Number */}
                 <div className="flex items-center justify-between mb-6">
@@ -137,7 +137,7 @@ export default function QuizAdventure() {
 
                 {/* Question */}
                 <div className="mb-8">
-                  <h2 className="text-3xl md:text-4xl font-bold text-white mb-6 leading-relaxed">
+                  <h2 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold text-white mb-4 sm:mb-6 leading-relaxed">
                     {question.question}
                   </h2>
 
@@ -175,7 +175,7 @@ export default function QuizAdventure() {
                         whileTap={!answered ? { scale: 0.98 } : {}}
                         onClick={() => handleAnswer(index)}
                         disabled={answered}
-                        className={`w-full text-left p-6 rounded-xl border-2 transition-all text-lg ${
+                        className={`w-full text-left p-4 sm:p-5 md:p-6 rounded-lg sm:rounded-xl border-2 transition-all text-base sm:text-lg ${
                           showCorrect
                             ? 'bg-dark-300 border-accent-purple shadow-lg'
                             : showIncorrect
@@ -241,7 +241,7 @@ export default function QuizAdventure() {
                             whileTap={!answered ? { scale: 0.98 } : {}}
                             onClick={() => handleAnswer(index)}
                             disabled={answered}
-                            className={`w-full text-left p-6 rounded-xl border-2 transition-all text-xl font-bold ${
+                            className={`w-full text-left p-4 sm:p-5 md:p-6 rounded-lg sm:rounded-xl border-2 transition-all text-lg sm:text-xl font-bold ${
                               showCorrect
                                 ? 'bg-dark-300 border-accent-purple shadow-lg'
                                 : showIncorrect
@@ -284,7 +284,7 @@ export default function QuizAdventure() {
                   <motion.div
                     initial={{ opacity: 0, height: 0 }}
                     animate={{ opacity: 1, height: 'auto' }}
-                    className={`p-6 rounded-xl mb-6 ${
+                    className={`p-4 sm:p-5 md:p-6 rounded-lg sm:rounded-xl mb-4 sm:mb-6 ${
                       isCorrect ? 'bg-dark-300 border-2 border-accent-purple' : 'bg-dark-300 border-2 border-dark-500'
                     }`}
                   >
@@ -310,7 +310,7 @@ export default function QuizAdventure() {
                     whileHover={{ scale: 1.05 }}
                     whileTap={{ scale: 0.95 }}
                     onClick={handleNext}
-                    className="w-full px-8 py-5 bg-gradient-to-r from-accent-purple to-accent-blue text-white font-bold rounded-xl text-lg shadow-lg hover:shadow-xl transition-shadow"
+                    className="w-full px-4 sm:px-6 md:px-8 py-3 sm:py-4 md:py-5 bg-gradient-to-r from-accent-purple to-accent-blue text-white font-bold rounded-lg sm:rounded-xl text-base sm:text-lg shadow-lg hover:shadow-xl transition-shadow min-h-[48px]"
                   >
                     {currentQuestion < quizQuestions.length - 1 ? 'अगला प्रश्न →' : 'परिणाम देखें'}
                   </motion.button>

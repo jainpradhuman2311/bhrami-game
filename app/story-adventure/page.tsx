@@ -97,40 +97,40 @@ export default function StoryAdventure() {
   if (!scene) return null;
 
   return (
-    <div className="min-h-screen bg-dark p-4 relative overflow-hidden">
+    <div className="min-h-screen bg-dark p-3 sm:p-4 md:p-6 relative overflow-hidden">
       {/* Background Effects */}
       <BackgroundLines lineColor="#3b82f6" lineCount={30} className="opacity-20" />
       
-      <div className="container mx-auto max-w-6xl relative z-20">
+      <div className="container mx-auto max-w-6xl relative z-20 px-2 sm:px-4">
         {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="mb-6"
+          className="mb-4 sm:mb-6"
         >
-          <Link href="/" className="inline-flex items-center text-white/80 hover:text-accent-blue mb-4 transition-colors group font-semibold">
+          <Link href="/" className="inline-flex items-center text-white/80 hover:text-accent-blue mb-3 sm:mb-4 transition-colors group font-semibold text-sm sm:text-base">
             <motion.div whileHover={{ x: -5 }}>
-              <ArrowLeft className="w-5 h-5 mr-2" />
+              <ArrowLeft className="w-4 h-4 sm:w-5 sm:h-5 mr-2" />
             </motion.div>
             होम पर वापस जाएं
           </Link>
-          <div className="flex items-center justify-between flex-wrap gap-4">
-            <div>
-              <h1 className="text-4xl md:text-6xl font-bold text-white mb-2 drop-shadow-lg flex items-center gap-3">
-                <BookOpen className="w-10 h-10 md:w-12 md:h-12 text-accent-blue" />
-                ब्राह्मी कहानी साहस
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div className="flex-1">
+              <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-6xl font-bold text-white mb-2 drop-shadow-lg flex items-center gap-2 sm:gap-3">
+                <BookOpen className="w-6 h-6 sm:w-8 sm:h-10 md:w-12 md:h-12 text-accent-blue flex-shrink-0" />
+                <span>ब्राह्मी कहानी साहस</span>
               </h1>
-              <p className="text-white/70 text-lg font-medium">एक इंटरैक्टिव कहानी के माध्यम से ब्राह्मी लिपि सीखें</p>
+              <p className="text-white/70 text-sm sm:text-base md:text-lg font-medium">एक इंटरैक्टिव कहानी के माध्यम से ब्राह्मी लिपि सीखें</p>
             </div>
             <motion.div
               whileHover={{ scale: 1.1 }}
-              className="text-right bg-dark-200 border border-dark-400 rounded-xl p-4 shadow-lg"
+              className="w-full sm:w-auto bg-dark-200 border border-dark-400 rounded-xl p-3 sm:p-4 shadow-lg"
             >
               <div className="flex items-center gap-2 text-accent-blue mb-1">
-                <Star className="w-5 h-5 fill-accent-blue" />
-                <span className="text-xl font-bold">अंक: {score}</span>
+                <Star className="w-4 h-4 sm:w-5 sm:h-5 fill-accent-blue" />
+                <span className="text-lg sm:text-xl font-bold">अंक: {score}</span>
               </div>
-              <div className="text-white/80 text-sm font-semibold">दृश्य {currentScene} / {storyScenes.length}</div>
+              <div className="text-white/80 text-xs sm:text-sm font-semibold">दृश्य {currentScene} / {storyScenes.length}</div>
             </motion.div>
           </div>
         </motion.div>
@@ -142,7 +142,7 @@ export default function StoryAdventure() {
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.5 }}
-            className="bg-dark-200 border border-dark-400 rounded-3xl p-6 md:p-8 shadow-2xl mb-6 relative overflow-hidden"
+            className="bg-dark-200 border border-dark-400 rounded-2xl sm:rounded-3xl p-4 sm:p-6 md:p-8 shadow-2xl mb-4 sm:mb-6 relative overflow-hidden"
           >
             {/* Meteor Effect Background */}
             <MeteorEffect 
@@ -167,7 +167,7 @@ export default function StoryAdventure() {
               </motion.div>
 
               {/* Characters Display */}
-              <div className="flex items-end justify-center gap-8 md:gap-12 mb-10 min-h-[350px] relative z-10">
+              <div className="flex flex-col sm:flex-row items-center sm:items-end justify-center gap-4 sm:gap-6 md:gap-8 lg:gap-12 mb-6 sm:mb-8 md:mb-10 min-h-[250px] sm:min-h-[300px] md:min-h-[350px] relative z-10">
                 <AnimatePresence>
                   {scene.characters.map((character, index) => {
                     const isSpeaking = dialogue?.characterId === character.id;
@@ -208,10 +208,9 @@ export default function StoryAdventure() {
                             repeat: isSpeaking ? Infinity : 0,
                             ease: 'easeInOut',
                           }}
-                          className={`mb-4 drop-shadow-2xl relative ${
+                          className={`mb-4 drop-shadow-2xl relative w-[120px] h-[160px] sm:w-[150px] sm:h-[200px] md:w-[180px] md:h-[240px] ${
                             isSpeaking ? 'filter brightness-110 drop-shadow-[0_0_20px_rgba(59,130,246,0.5)]' : ''
                           }`}
-                          style={{ width: '180px', height: '240px' }}
                         >
                           {character.id === 'archaeologist' && (
                             <FemaleScientist emotion={character.emotion} className="w-full h-full" />
@@ -347,7 +346,7 @@ export default function StoryAdventure() {
                   whileHover={{ scale: 1.05, boxShadow: '0 10px 40px rgba(59, 130, 246, 0.4)' }}
                   whileTap={{ scale: 0.95 }}
                   onClick={handleNextDialogue}
-                  className="w-full px-8 py-5 bg-gradient-to-r from-accent-blue to-accent-purple text-white font-bold rounded-xl text-lg md:text-xl shadow-xl flex items-center justify-center gap-3 hover:shadow-2xl transition-all relative overflow-hidden z-10"
+                  className="w-full px-4 sm:px-6 md:px-8 py-3 sm:py-4 md:py-5 bg-gradient-to-r from-accent-blue to-accent-purple text-white font-bold rounded-lg sm:rounded-xl text-base sm:text-lg md:text-xl shadow-xl flex items-center justify-center gap-2 sm:gap-3 hover:shadow-2xl transition-all relative overflow-hidden z-10 min-h-[48px]"
                 >
                   {/* Animated background */}
                   <motion.div

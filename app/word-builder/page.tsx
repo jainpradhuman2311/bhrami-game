@@ -61,7 +61,7 @@ export default function WordBuilder() {
   };
 
   return (
-    <div className="min-h-screen bg-dark p-4 relative overflow-hidden">
+    <div className="min-h-screen bg-dark p-3 sm:p-4 md:p-6 relative overflow-hidden">
       {/* Background Lines Effect */}
       <BackgroundLines lineColor="#06b6d4" lineCount={40} />
 
@@ -91,40 +91,40 @@ export default function WordBuilder() {
         )}
       </AnimatePresence>
 
-      <div className="container mx-auto max-w-7xl relative z-20">
+      <div className="container mx-auto max-w-7xl relative z-20 px-2 sm:px-4">
         {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="mb-8"
+          className="mb-6 sm:mb-8"
         >
-          <Link href="/" className="inline-flex items-center text-white/80 hover:text-accent-cyan mb-4 transition-colors group font-semibold">
+          <Link href="/" className="inline-flex items-center text-white/80 hover:text-accent-cyan mb-3 sm:mb-4 transition-colors group font-semibold text-sm sm:text-base">
             <motion.div whileHover={{ x: -5 }}>
-              <ArrowLeft className="w-5 h-5 mr-2" />
+              <ArrowLeft className="w-4 h-4 sm:w-5 sm:h-5 mr-2" />
             </motion.div>
             होम पर वापस जाएं
           </Link>
-          <div className="flex items-center justify-between flex-wrap gap-4">
-            <div>
-              <h1 className="text-4xl md:text-6xl font-bold text-white mb-2 drop-shadow-lg">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div className="flex-1">
+              <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-6xl font-bold text-white mb-2 drop-shadow-lg">
                 ब्राह्मी शब्द निर्माता
               </h1>
-              <p className="text-white/70 text-lg font-medium">ब्राह्मी अक्षरों का उपयोग करके शब्द बनाएं</p>
+              <p className="text-white/70 text-sm sm:text-base md:text-lg font-medium">ब्राह्मी अक्षरों का उपयोग करके शब्द बनाएं</p>
             </div>
             <motion.div
               whileHover={{ scale: 1.1 }}
-              className="text-right bg-dark-200 border border-dark-400 rounded-xl p-4 shadow-lg"
+              className="w-full sm:w-auto bg-dark-200 border border-dark-400 rounded-xl p-3 sm:p-4 shadow-lg"
             >
               <div className="flex items-center gap-2 text-accent-cyan mb-1">
-                <Trophy className="w-6 h-6 fill-accent-cyan" />
-                <span className="text-3xl font-bold">अंक: {score}</span>
+                <Trophy className="w-5 h-5 sm:w-6 sm:h-6 fill-accent-cyan" />
+                <span className="text-xl sm:text-2xl md:text-3xl font-bold">अंक: {score}</span>
               </div>
-              <div className="text-white/80 font-semibold">स्तर: {level}</div>
+              <div className="text-white/80 text-sm sm:text-base font-semibold">स्तर: {level}</div>
             </motion.div>
           </div>
         </motion.div>
 
-        <div className="grid lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-6">
           {/* Left Column - Target Word */}
           <motion.div
             initial={{ opacity: 0, x: -50 }}
@@ -132,20 +132,20 @@ export default function WordBuilder() {
             className="lg:col-span-1"
           >
             <CardSpotlight>
-              <div className="bg-dark-200 border border-dark-400 rounded-3xl p-6 mb-6 shadow-2xl">
-                <h2 className="text-2xl font-bold text-white mb-4">इस शब्द को बनाएं:</h2>
-                  <div className="text-center mb-6">
+              <div className="bg-dark-200 border border-dark-400 rounded-2xl sm:rounded-3xl p-4 sm:p-6 mb-4 sm:mb-6 shadow-2xl">
+                <h2 className="text-xl sm:text-2xl font-bold text-white mb-3 sm:mb-4">इस शब्द को बनाएं:</h2>
+                  <div className="text-center mb-4 sm:mb-6">
                     <motion.div
                       animate={{
                         scale: isCorrect ? [1, 1.2, 1] : 1,
                       }}
                       transition={{ duration: 0.5 }}
-                      className="text-7xl font-bold text-accent-cyan mb-4 font-serif drop-shadow-2xl"
+                      className="text-5xl sm:text-6xl md:text-7xl font-bold text-accent-cyan mb-3 sm:mb-4 font-serif drop-shadow-2xl"
                     >
                       {targetWord.devanagari}
                     </motion.div>
-                    <div className="text-white text-xl mb-2 font-semibold">{targetWord.english}</div>
-                    <div className="text-white/70">{targetWord.roman}</div>
+                    <div className="text-white text-base sm:text-lg md:text-xl mb-2 font-semibold">{targetWord.english}</div>
+                    <div className="text-white/70 text-sm sm:text-base">{targetWord.roman}</div>
                   </div>
 
                   {/* Hint */}
@@ -290,7 +290,7 @@ export default function WordBuilder() {
                       <span className="w-2 h-2 bg-accent-cyan rounded-full"></span>
                       व्यंजन
                     </h3>
-                    <div className="grid grid-cols-4 md:grid-cols-6 lg:grid-cols-8 gap-3">
+                    <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 gap-2 sm:gap-3">
                       {brahmiConsonants.map((char, index) => (
                         <motion.button
                           key={index}
@@ -334,7 +334,7 @@ export default function WordBuilder() {
                       <span className="w-2 h-2 bg-accent rounded-full"></span>
                       स्वर
                     </h3>
-                    <div className="grid grid-cols-4 md:grid-cols-6 lg:grid-cols-8 gap-3">
+                    <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 gap-2 sm:gap-3">
                       {brahmiVowels.map((char, index) => (
                         <motion.button
                           key={index}
